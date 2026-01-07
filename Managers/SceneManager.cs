@@ -1,8 +1,9 @@
-﻿using System;
+﻿using _20260107.Scenes;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace _20260107
+namespace _20260107.Managers
 {
     internal class SceneManager
     {

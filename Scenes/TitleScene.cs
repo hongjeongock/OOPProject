@@ -1,8 +1,10 @@
-﻿using System;
+﻿using _20260107.Managers;
+using _20260107.Utils;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace _20260107
+namespace _20260107.Scenes
 {
     internal class TitleScene : Scene
     {

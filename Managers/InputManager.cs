@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace _20260107
+namespace _20260107.Managers
 {
     public static class InputManager
     {

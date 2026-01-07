@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace _20260107
+namespace _20260107.Scenes
 {
     public abstract class Scene // 상태를 객체화 하자
     {
