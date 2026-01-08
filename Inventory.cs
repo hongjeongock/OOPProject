@@ -30,7 +30,9 @@ namespace _20260107
         }
         public void Render()
         {
+            if(!IsActive) return;
 
+            
         }
 
     }
