@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
-namespace _20260107
-{
     public struct Vector
     {
         public int X {  get; set; }
@@ -22,4 +19,3 @@ namespace _20260107
         public static Vector operator +(Vector a, Vector b)
             => new Vector(a.X + b.X, a.Y + b.Y);
     }
-}

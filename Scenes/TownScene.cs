@@ -1,28 +1,63 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
 
-namespace _20260107.Scenes
+using _20260107.GameObject;
+using _20260107.Scenes;
+
+public class TownScene : Scene
 {
-    internal class TownScene : Scene
+    private Tile[,] _field = new Tile[10, 20];
+    private PlayerCharacter _player;
+
+    public TownScene(PlayerCharacter player) => Init(player);
+
+    public void Init(PlayerCharacter player)
     {
-        private Tile[,] _field = new Tile[10, 20];
+        _player = player;
 
-        public TownScene() => Init();
-
-        public void Init()
+        for (int y = 0; y < _field.GetLength(0); y++)
         {
-            for (int i = 0; i < _field.GetLength(0); i++)
+            for (int x = 0; x < _field.GetLength(1); x++)
             {
-                for(int j = 0; j < _field.GetLength(1); j++)
-                {
-                    Tile tile = new Tile();
-                    tile.Position = new
-                    _field[i, j] = tile;
-                }
+                Vector pos = new Vector(x, y);
+                _field[y, x] = new Tile(pos);
             }
         }
+    }
 
-        public void
+    public override void Enter()
+    {
+        _player.Field = _field;
+        _player.Position = new Vector(1, 1);
+        _field[_player.Position.Y, _player.Position.X].OnTileObject = _player;
+
+        Debug.Log("타운 씬 진입");
+    }
+
+    public override void Update()
+    {
+        _player.Update();
+    }
+
+    public override void Render()
+    {
+        PrintField();
+    }
+
+    public override void Exit()
+    {
+        _field[_player.Position.Y, _player.Position.X].OnTileObject = null;
+        _player.Field = null;
+    }
+
+    private void PrintField()
+    {
+        for (int y = 0; y < _field.GetLength(0); y++)
+        {
+            for (int x = 0; x < _field.GetLength(1); x++)
+            {
+                _field[y, x].Print();
+            }
+            Console.WriteLine();
+        }
     }
 }

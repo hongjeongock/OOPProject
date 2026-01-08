@@ -1,38 +1,49 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using _20260107;
+using _20260107.GameObject;
+using _20260107.Scenes;
+using System;
 
-namespace _20260107.Managers
+public class GameManager
 {
-    internal class GameManager
+    public static bool IsGameOver { get; set; }
+    public const string GameName = "아무튼 RPG";
+    private PlayerCharacter _player;
+
+    public void Run()
     {
-        public static bool IsGameOver {  get; set; }
-        public const string GameName = "아무튼 RPG";
-        private ScenManger scenManger;
-        public void Run()
-        {
-            // 게임 루틴 가동
-            Init();
+        Init();
 
-            while (!IsGameOver)
+        while (!IsGameOver)
+        {
+            // 렌더링
+            Console.Clear();
+            SceneManager.Render();
+            // 키입력 받고
+            InputManager.GetUserInput();
+            
+            if(InputManager.GetKey(ConsoleKey.L))
             {
-                Console.Clear();
-                _sceneManager.Render();
-                //키 입력 받고
-                InputManager.GetUserInput();
-                //데이터 처리
-                _sceneManager.Update();
+                SceneManager.Change("Log");
             }
+            // 데이터 처리
+            SceneManager.Update();
         }
-        private void Init()
-        {
-            IsGameOver = false;
-            _sceneManager = new SceneManager();
+    }
 
-            _statePattern.AddScene("Title", new TitleScene());
-            _statePattern.AddScene("Story", new StoryScene());
+    private void Init()
+    {
+        IsGameOver = false;
+        SceneManager.OnChangeScene += InputManager.ResetKey;
+        _player = new PlayerCharacter();
 
-            _sceneManager.Change("Title");
-        }
+        SceneManager.AddScene("Title", new TitleScene());
+        SceneManager.AddScene("Story", new StoryScene());
+        SceneManager.AddScene("Town", new TownScene(_player));
+        SceneManager.AddScene("Log", new LogScene());
+
+        SceneManager.Change("Title");
+
+        Debug.Log("게임 데이터 초기화 완료");
+
     }
 }

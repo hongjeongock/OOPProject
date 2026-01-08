@@ -4,7 +4,7 @@ using System.Text;
 
 namespace _20260107
 {
-    internal class GameObject
+    internal class Item
     {
 
     }
